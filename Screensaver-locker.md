@@ -28,9 +28,9 @@ todo
 #### Other Screenlockers using Xautolock
 
 Xautolock provides autolocking when idle and can be configured to use any installed screenlocker.
-Please refer to ```man xautolock``` for more details about possible configurations.
+Please refer to ```man xautolock``` for more details about possible configurations. Default timeout for _idle_ is 10min.
 
-A basic setup consists in adding in  [LXQt Session Settings](https://github.com/lxde/lxqt-session#lxqt-session-settings) in "Autostart" setion a command like  ```xautolock -locker i3lock```.
+A basic setup consists in adding in  [LXQt Session Settings](https://github.com/lxde/lxqt-session#lxqt-session-settings) in the "Autostart" section a command like  ```xautolock -locker i3lock```.
 
 
 
