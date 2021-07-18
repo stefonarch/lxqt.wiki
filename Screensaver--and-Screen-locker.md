@@ -14,16 +14,22 @@ As of July 2021 in order to use the checkbox in [LXQt Session Settings](https://
  * Mate-screensaver
  * Cinnamon-screensaver
 
-Note that the latter three will install many dependencies.
+Note that the latter three will install many GTK+ dependencies.
 
 
 A list of available screen-lockers can be found [here](https://wiki.archlinux.org/title/List_of_applications#Screen_lockers).
 
 ### Configuration
 
-#### XScreensaver Settings
+Locking before suspend and hibernate can be set in  [LXQt Session Settings](https://github.com/lxde/lxqt-session#lxqt-session-settings).Sometimes configuring a delay is needed when the screen is visible for a short time after resume.
 
-todo
+Locking when idle or on laptop lid closure can be configured in Main menu → Settings → LXQt Settings → Power Management.
+
+
+
+#### XScreenSaver 
+
+XScreenSaver can be configured in Main menu → Preferences → Screensaver.
 
 #### Other Screenlockers using Xautolock
 
