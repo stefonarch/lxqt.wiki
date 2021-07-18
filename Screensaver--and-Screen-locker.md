@@ -29,7 +29,7 @@ Locking when idle or on laptop lid closure can be configured in Main menu → Se
 
 #### XScreenSaver 
 
-XScreenSaver can be configured in Main menu → Preferences → Screensaver.
+XScreenSaver can be configured in Main menu → Settings → Screensaver.
 
 #### Other Screenlockers using Xautolock
 
