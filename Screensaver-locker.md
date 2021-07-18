@@ -1,0 +1,43 @@
+## Screensaver and Screen-locker
+
+### General
+
+LXQt does not provide its own screensaver or screenlocker but any arbitrary screensaver/locker can be used.
+
+As of July 2021 using the checkbox in [LXQt Session Settings](https://github.com/lxde/lxqt-session#lxqt-session-settings), locking actions from the menu or lxqt-runner and locking actions in [lxqt-config-powermanagement](https://github.com/lxqt/lxqt-powermanagement#translations) a xdg-screensaver compliant screensaver is needed. 
+
+```xdg-screensaver 1.1.3``` supports the following screensavers:
+
+ * XScreenSaver
+ * Xautolock
+ * Gnome-screensaver
+ * Mate-screensaver
+ * Cinnamon-screensaver
+
+Note that the latter three will install many dependencies.
+
+
+A list of available screen-lockers can be found [here](https://wiki.archlinux.org/title/List_of_applications#Screen_lockers).
+
+### Configuration
+
+#### XScreensaver Settings
+
+todo
+
+#### Other Screenlockers using Xautolock
+
+Xautolock provides autolocking when idle and can be configured to use any screenlocker.
+Please refer to ```man xautolock``` for more details about possible configurations.
+
+A basic setup consist in adding in  [LXQt Session Settings](https://github.com/lxde/lxqt-session#lxqt-session-settings) in "Autostart" a command like  ```xautolock -locker i3lock```.
+
+
+
+
+
+
+
+
+
+ 
