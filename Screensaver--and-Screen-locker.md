@@ -21,7 +21,7 @@ A list of available screen-lockers can be found [here](https://wiki.archlinux.or
 
 ### Configuration
 
-Locking before suspend and hibernate can be set in  [LXQt Session Settings](https://github.com/lxde/lxqt-session#lxqt-session-settings).Sometimes configuring a delay is needed when the screen is visible for a short time after resume.
+Locking before suspend and hibernate can be set in  [LXQt Session Settings](https://github.com/lxde/lxqt-session#lxqt-session-settings). Sometimes configuring a delay is needed when the screen is visible for a short time after resume.
 
 Locking when idle or on laptop lid closure can be configured in Main menu → Settings → LXQt Settings → Power Management.
 
