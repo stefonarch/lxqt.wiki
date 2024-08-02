@@ -41,9 +41,8 @@ Supported screenlockers are `swaylock`, `waylock` and `hyprlock`.
 
 #### Global Shortcuts
 
-Shortcuts are handled exclusively by the compositor and not gently closed usually.
-To avoid lost of settings, list of recent opened files and else the applications can be opened by
-pcmanfm-qt, which will exits them when session ends. Example for Hyprland:
+Shortcuts are handled exclusively by the compositor and applications opened by them are not gently closed.
+To avoid lost of settings, list of recent opened files and similar the applications can be opened indirectly by pcmanfm-qt, which will exits them when the session ends. Example for Hyprland:
 
 Instead of `exec = featherpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'.
 The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window popping up.
