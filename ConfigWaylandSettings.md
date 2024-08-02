@@ -3,7 +3,7 @@
 ## General
 
 For overall wayland support LXQt 2.1.x or -git is mandatory while some components support wayland already in v.2.x.
-[lxqt-wayland-session](link) has to be installed to enable "Wayland Settings" in "Session Settings".
+[lxqt-wayland-session](https://github.com/lxqt/lxqt-wayland-session) has to be installed to enable "Wayland Settings" in "Session Settings".
 
 #### Disabled Components
 
@@ -17,7 +17,7 @@ In `lxqt-panel` plugins "Keyboard Indicator" and "Colorpicker" won't work under 
 
 The compositor can be chosen in the settings. Actually supported are Labwc, Wayfire, kwin_wayland (stacking) and Hyprland and Sway (tiling). Other compositors based on wlroots can be used; to use an LXQt session the command `lxqt-session && <logout_command>` has to be added in the autostart setting of the compositor.
 
-For the supported compositors a minimal default setting is shipped and will be installed in `~/.config/lxqt/wayland/` folder at first start.
+For the supported compositors a minimal default setting based on the default setting is shipped and will be installed in `~/.config/lxqt/wayland/` folder at first start, except for `kwin_wayland` and Labwc where the default configuration is used. A GUI configuration tool is available for Labwc (labwc-tweaks) and Wayfire (wcm).
 
 
 #### Screenlockers
@@ -26,16 +26,72 @@ Supported screenlockers are `swaylock`, `waylock` and `hyprlock`.
 
 #### Third party tools
 
-* [swayidle]() Screen blanking in combination with `wlopm`
+* [swayidle]() Screen blanking/monitor off in combination with `wlopm`
 * [swaybg]() Background below desktop
 * [lswt]() Print window info to use for window rules
 * [wlrctl]
 * [wlopm]() Turn off monitor(s)
 * [kanshi]() Monitor settings
 * [wdisplay]() Monitor settings on the fly
-* [copyQ]() Clipboard manager
-*
+* [copyQ]() Clipboard manager, needed as on wayland clipboard content is lost when the app is closed.
+* [wvkbd] Virtual keyboard
+* [wev]
 
+#### Global Shortcuts
+
+Shortcuts are handled exclusively by the compositor and not gently closed usually.
+ To avoid lost of settings, list of recent opened files and else the applications can be opened by
+ pcmanfm-qt, which will exits them when session ends. Example for Hyprland:
+
+ Instead of `exec = feahterpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'.
+The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window.
+
+#### Running SDDM under wayland
+
+`/etc/sddm.conf`
+```
+[General]
+...
+DisplayServer=wayland
+
+
+[Wayland]
+...
+SessionLogFile=/tmp/wayland-session.log
+CompositorCommand=labwc
+```
+
+SDDM uses `/var/lib/sddm/` as home directory where the compositor should be configured, otherwise default settings will be applied:
+
+`/var/lib/sddm/.config/labwc/rc.xml`
+```
+<?xml version="1.0"?>
+<labwc_config>
+
+<keyboard>
+    <keybind key="A-Space">
+      <action name="ShowMenu" menu="client-menu" />
+    </keybind>
+    <keybind key="A-k">
+      <action name="Execute">
+        <command>wvkbd-mobintl</command>
+      </action>
+    </keybind>
+</keyboard>
+
+  <mouse>
+    <default />
+  </mouse>
+  <libinput>
+    <device category="default">
+      <naturalScroll>no</naturalScroll>
+      <pointerSpeed>0.8</pointerSpeed>
+      <accelProfile>adaptive</accelProfile>
+      <tap>yes</tap>
+      <disableWhileTyping>yes</disableWhileTyping>
+    </device>
+  </libinput>
+</labwc_config>
 
 
 
