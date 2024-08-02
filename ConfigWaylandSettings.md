@@ -2,16 +2,16 @@
 
 ## General
 
-For overall wayland support LXQt 2.1.x or -git is mandatory while some components support wayland already in v.2.x.
+For overall Wayland support LXQt 2.1.x or -git is mandatory while some components support wayland already in v.2.x.
 [lxqt-wayland-session](https://github.com/lxqt/lxqt-wayland-session) has to be installed to enable "Wayland Settings" in "Session Settings".
 
 #### Disabled Components
 
-Some components can't be used under wayland and an information dialog is shown instead. This includes "Keyboard and Mouse", "Shortcut Keys", power key settings in "Power Management" and "Monitor Settings" which will work under kwin_wayland only. Those settings are handled now directly by the compositor and can be configured in its settings.
+Some components can not be used under Wayland and an information dialog is shown instead. This includes "Keyboard and Mouse", "Shortcut Keys", power key settings in "Power Management" and "Monitor Settings" which will work under kwin_wayland only. Those settings are handled now directly by the compositor and can be configured in its settings.
 
-Note that also ScreenGrab is actually not supporting wayland.
+Note that also ScreenGrab is actually not supporting Wayland.
 
-In `lxqt-panel` plugins "Keyboard Indicator" and "Colorpicker" won't work under wayland and the taskbar can have some limitations like disabled button context menus depending on the compositor in use.
+In `lxqt-panel` plugins "Keyboard Indicator" and "Colorpicker" won't work under Wayland and the taskbar can have some limitations like disabled button context menus depending on the compositor in use.
 
 #### Compositors
 
@@ -26,27 +26,29 @@ Supported screenlockers are `swaylock`, `waylock` and `hyprlock`.
 
 #### Third party tools
 
-* [swayidle]() Screen blanking/monitor off in combination with `wlopm`
-* [swaybg]() Background below desktop
-* [lswt]() Print window info to use for window rules
-* [wlrctl]
-* [wlopm]() Turn off monitor(s)
-* [kanshi]() Monitor settings
-* [wdisplay]() Monitor settings on the fly
-* [copyQ]() Clipboard manager, needed as on wayland clipboard content is lost when the app is closed.
-* [wvkbd] Virtual keyboard
-* [wev]
+* `swayidle` Screen blanking/monitor off in combination with `wlopm`
+* `swaybg` Background below desktop (splash)
+* `lswt` list Wayland toplevels (windows), useful for window rules
+* `wlrctl` Command line utility for miscellaneous wlroots extensions
+* `wlopm` Turn off monitor(s)
+* `kanshi` Monitor settings
+* `wdisplay` Monitor settings on the fly
+* `copyQ` Clipboard manager, needed as on Wayland clipboard content is lost when the app is closed.
+* `wvkbd` Virtual keyboard
+* `wev` List keypress and mouse events
+* `grim` and `slurp` Screenshot 
+* `wshot` GUI for screenshots
 
 #### Global Shortcuts
 
 Shortcuts are handled exclusively by the compositor and not gently closed usually.
- To avoid lost of settings, list of recent opened files and else the applications can be opened by
- pcmanfm-qt, which will exits them when session ends. Example for Hyprland:
+To avoid lost of settings, list of recent opened files and else the applications can be opened by
+pcmanfm-qt, which will exits them when session ends. Example for Hyprland:
 
- Instead of `exec = feahterpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'.
-The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window.
+Instead of `exec = featherpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'.
+The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window popping up.
 
-#### Running SDDM under wayland
+#### Running SDDM under Wayland
 
 `/etc/sddm.conf`
 ```
