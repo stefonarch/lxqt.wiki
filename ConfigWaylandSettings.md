@@ -24,6 +24,15 @@ For the supported compositors a minimal default setting based on the default set
 
 Supported screenlockers are `swaylock`, `waylock` and `hyprlock`.
 
+#### Global Shortcuts
+
+Shortcuts are handled exclusively by the compositor and applications opened by them are not gently closed.
+To avoid lost of settings, list of recent opened files and similar the applications can be opened indirectly by pcmanfm-qt, which will exits them when the session ends. Example for Hyprland:
+
+Instead of `exec = featherpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'.
+The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window popping up.
+
+
 #### Third party tools
 
 * `swayidle` Screen blanking/monitor off in combination with `wlopm`
@@ -39,13 +48,6 @@ Supported screenlockers are `swaylock`, `waylock` and `hyprlock`.
 * `grim` and `slurp` Screenshot 
 * `wshot` GUI for screenshots
 
-#### Global Shortcuts
-
-Shortcuts are handled exclusively by the compositor and applications opened by them are not gently closed.
-To avoid lost of settings, list of recent opened files and similar the applications can be opened indirectly by pcmanfm-qt, which will exits them when the session ends. Example for Hyprland:
-
-Instead of `exec = featherpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'.
-The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window popping up.
 
 #### Running SDDM under Wayland
 
