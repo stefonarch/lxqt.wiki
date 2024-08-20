@@ -32,13 +32,14 @@ Instead of `exec = featherpad` use `exec = pcmanfm-qt '/usr/share/applications/f
 The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window popping up.
 
 
-#### Third party tools
+#### Third party tools (mostly for wlroots aka NOT kwin_wayland)
 
 * `swayidle` Screen blanking/monitor off in combination with `wlopm`
 * `swaybg` Background below desktop (splash)
 * `lswt` list Wayland toplevels (windows), useful for window rules
 * `wlrctl` Command line utility for miscellaneous wlroots extensions
 * `wlopm` Turn off monitor(s)
+* `wtype` Sending keystrokes (p.e. in custom command plugin or shortcuts)
 * `kanshi` Monitor settings
 * `wdisplay` Monitor settings on the fly
 * `copyQ` Clipboard manager, needed as on Wayland clipboard content is lost when the app is closed.
@@ -47,6 +48,26 @@ The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/a
 * `grim` and `slurp` Screenshot 
 * `wshot` GUI for screenshots
 
+#### Notes for compositors
+
+##### Kwin_wayland
+
+##### Labwc
+
+##### Wayfire
+
+##### Hyprland
+
+##### Sway
+
+##### River
+* Taskbar cannot handle window switching when tags are used.
+* Custom command plugin can activate tags using wtype
+
+#### Tips and Tricks
+
+* 3fingerswipe to switch WSpace also in other comps not only kwin and hyprland
+* Screenshot shortcuts with grim/slurp
 
 #### Running SDDM under Wayland
 
