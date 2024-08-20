@@ -3,7 +3,7 @@
 ## General
 
 For overall Wayland support LXQt 2.1.x or -git is mandatory while some components support wayland already in v.2.x.
-[lxqt-wayland-session](https://github.com/lxqt/lxqt-wayland-session) has to be installed to enable "Wayland Settings" in "Session Settings".
+[lxqt-wayland-session](https://github.com/lxqt/lxqt-wayland-session) has to be installed to enable "Wayland Settings" in "Session Settings". The panel can choose a different backend for the panel for different compositors, enabling workspace switcher and other workspace related menu items and more. At the moment available backends are X11 (xcb), general wlroots and kwin_wayland.
 
 #### Disabled Components
 
@@ -51,6 +51,9 @@ The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/a
 #### Notes for compositors
 
 ##### Kwin_wayland
+
+* screenblanking (todo)
+* Double screenlocking todo
 
 ##### Labwc
 
