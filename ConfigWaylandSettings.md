@@ -15,10 +15,9 @@ In `lxqt-panel` plugins "Keyboard Indicator" and "Colorpicker" won't work under 
 
 #### Compositors
 
-The compositor can be chosen in the settings. Actually supported are Labwc, Wayfire, kwin_wayland (stacking) and Hyprland and Sway (tiling). Other compositors based on wlroots can be used; to use an LXQt session the command `lxqt-session && <logout_command>` has to be added in the autostart setting of the compositor.
+The compositor can be chosen in the settings. Actually supported are Labwc, Wayfire, kwin_wayland (stacking) and Hyprland,river and Sway (tiling). Other compositors based on wlroots can be used; to use an LXQt session the command `lxqt-session && <logout_command>` has to be added in the autostart setting of the compositor.
 
 For the supported compositors a minimal default setting based on the default setting is shipped and will be installed in `~/.config/lxqt/wayland/` folder at first start, except for `kwin_wayland` and Labwc where the default configuration is used. A GUI configuration tool is available for Labwc (labwc-tweaks) and Wayfire (wcm).
-
 
 #### Screenlockers
 
