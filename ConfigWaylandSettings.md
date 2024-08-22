@@ -1,4 +1,4 @@
-## Wayland Session
+## LXQt Wayland Session
 
 ## General
 
