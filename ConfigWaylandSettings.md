@@ -69,7 +69,7 @@ The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/a
 
 #### Tips and Tricks
 
-###### 3-finger-swipe to switch workspace also in other compositors as kwin and Hyprland.
+##### 3-finger-swipe to switch workspace also in other compositors as kwin and Hyprland.
 
 `~/.config/libinput-gestures.conf :
 
