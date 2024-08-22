@@ -2,16 +2,24 @@
 
 ## General
 
-For overall Wayland support LXQt 2.1.x or -git is mandatory while some components support wayland already in v.2.x.
-[lxqt-wayland-session](https://github.com/lxqt/lxqt-wayland-session) has to be installed to enable "Wayland Settings" in "Session Settings". The panel can choose a different backend for the panel for different compositors, enabling workspace switcher and other workspace related menu items and more. At the moment available backends are X11 (xcb), general wlroots and kwin_wayland.
+For overall Wayland support LXQt 2.1.x or -git is mandatory while most components support Wayland already in v.2.x.
+
+[lxqt-wayland-session](https://github.com/lxqt/lxqt-wayland-session) has to be installed to enable "Wayland Settings" in "Session Settings". The panel can choose a different backend for the panel for different compositors, enabling workspace switcher and other workspace related menu items and more. At the moment available backends are X11 (xcb), a general one for wlroots and one for kwin_wayland.
 
 #### Disabled Components
 
-Some components can not be used under Wayland and an information dialog is shown instead. This includes "Keyboard and Mouse", "Shortcut Keys", power key settings in "Power Management" and "Monitor Settings" which will work under kwin_wayland only. Those settings are handled now directly by the compositor and can be configured in its settings.
+Some components can not be used under Wayland and an information dialog is shown instead. This includes "Keyboard and Mouse", "Shortcut Keys", power key settings in "Power Management" and "Monitor Settings" which will work under kwin_wayland only. Those settings are handled now directly by the compositor and can be configured in its settings. Some panel widgets are not supported at all or not on every compositor, depending on available dedicated backend. Some right click menu items in taskbar plugin are greyed out if unavailable.
+
+ Widget | Kwin | Labwc | Wayfire | Hyprland | Sway | River
+ -------|:-----:|-------|---------|----------|------|------
+ Desktop Switch| x| - | - | - | -| -
+ Show Desktop| x<kbd>*</kbd> | - | - | - | - | -| -
+ Taskbar menu items| most | basic | basic | basic | basic | basic | basic
+ Keyboard State Indicator | - | - | - | - | - | -
+ Colorpicker | - | - | - | - | -| -
+
 
 Note that also ScreenGrab is actually not supporting Wayland.
-
-In `lxqt-panel` plugins "Keyboard Indicator" and "Colorpicker" won't work under Wayland and the taskbar can have some limitations like disabled button context menus depending on the compositor in use.
 
 #### Compositors
 
