@@ -26,14 +26,17 @@ Note that also ScreenGrab is actually not supporting Wayland.
 The compositor can be chosen in the settings. Actually supported are Labwc, Wayfire, kwin_wayland (stacking) and Hyprland,river and Sway (tiling). Other compositors based on wlroots can be used; to use an LXQt session the command `lxqt-session && <logout_command>` has to be added in the autostart setting of the compositor.
 
 For the supported compositors a minimal default setting based on the default setting is shipped and will be installed in `~/.config/lxqt/wayland/` folder at first start, except for `kwin_wayland` and Labwc where the default configuration is used. A GUI configuration tool is available for Labwc (labwc-tweaks) and Wayfire (wcm).
-| Compositor        | Hyprland | Labwc    | Kwin_wayland | Sway   | River  | Wayfire  |
-|-------------------|----------|----------|--------------|--------|--------|----------|
-| Gui Configuration |          | partial  | yes          |        |        | yes      |
-| Animations        | yes      | no       | yes          |        |          | yes      |
+| Features        | Hyprland | Labwc    | Kwin_wayland | River  | Sway   | Wayfire  |
+|-------------------|:--------:|:--------:|:------------:|:------:|:------:|:--------:|
 | Type              | Tiling   | Stacking | Stacking     | Tiling | Tiling | Stacking |
+| Gui Configuration |       -  | partial  | yes          |     -  |    -   | yes      |
+| Animations/Effects| yes      | Shadows only  | yes          |     -  |    -   | yes |
+| Titlebar Menu     | -        | Custom   |  Fixed       | -      | -      | -        |
+| Config File Format| custom   | xml      | ini          | script | custom | ini      |
 |                   |          |          |              |        |        |          |
-|                   |          |          |              |        |        |          |
-|                   |          |          |              |        |        |          |
+|                     |          |          |              |        |        |          |
+|                           |          |          |              |        |        |          |
+|                           |          |          |              |        |        |          |
 #### Screenlockers
 
 Supported screenlockers are `swaylock`, `waylock` and `hyprlock`.
