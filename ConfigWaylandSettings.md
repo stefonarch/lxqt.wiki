@@ -8,15 +8,8 @@ For overall Wayland support LXQt 2.1.x or -git is mandatory while most component
 
 #### Disabled Components
 
-Some components can not be used under Wayland and an information dialog is shown instead. This includes "Keyboard and Mouse", "Shortcut Keys", power key settings in "Power Management" and "Monitor Settings" which will work under kwin_wayland only. Those settings are handled now directly by the compositor and can be configured in its settings. Some panel widgets are not supported at all or not on every compositor, depending on available dedicated backend. Some right click menu items in taskbar plugin are greyed out if unavailable.
+Some components can not be used under Wayland and an information dialog is shown instead. This includes "Keyboard and Mouse", "Shortcut Keys", power key settings in "Power Management" and "Monitor Settings" which will work under kwin_wayland only. Those settings are handled now directly by the compositor and can be configured in its settings. Some panel widgets are not supported at all (Keyboard State) or not on every compositor (Desktop Switcher, Show Desktop), depending if there is an dedicated backend available or not. Some right click menu items in taskbar plugin are greyed out if unavailable.
 
- Widget | Kwin | Labwc | Wayfire | Hyprland | Sway | River
- -------|:-----:|-------|---------|----------|------|------
- Desktop Switch| x| - | - | - | -| -
- Show Desktop| x<kbd>*</kbd> | - | - | - | - | -| -
- Taskbar menu items| most | basic | basic | basic | basic | basic | basic
- Keyboard State Indicator | - | - | - | - | - | -
- Colorpicker | - | - | - | - | -| -
 
 
 Note that also ScreenGrab is actually not supporting Wayland.
@@ -37,6 +30,7 @@ For the supported compositors a minimal default setting based on the default set
 |                     |          |          |              |        |        |          |
 |                           |          |          |              |        |        |          |
 |                           |          |          |              |        |        |          |
+
 #### Screenlockers
 
 Supported screenlockers are `swaylock`, `waylock` and `hyprlock`.
