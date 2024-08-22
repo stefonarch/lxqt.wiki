@@ -22,15 +22,16 @@ For the supported compositors a minimal default setting based on the default set
 
 
 | Features          | Hyprland | Labwc    | Kwin_wayland | River  | Sway   | Wayfire  |
-|-------------------|:--------:|:--------:|:------------:|:------:|:------:|:--------:|
+|-------------------|:---------|:---------|:-------------|:-------|:-------|:---------|
 | Type              | Tiling   | Stacking | Stacking     | Tiling | Tiling | Stacking |
 | Gui Configuration |       -  | partial  | yes          |     -  |    -   | yes      |
 | Animations/Effects| yes      | Shadows only | yes      |     -  |    -   | yes      |
 | Titlebar Menu     | -        | Custom   |  Fixed       | -      | -      | -        |
 | Config File Format| custom   | xml      | ini          | script | custom | ini      |   
 | Window shading    |    -     | yes      | no           |     -  |  -     |  -       |      
-| Notes             |          |          | Kwin has its own lock settings consider disabling it|Taskbar cannot activate windows on other tags.|        |     |   |     
+| Notes             |          |          |Kwin has its own lock settings consider disabling it.|Taskbar cannot activate windows on other tags.|        |     |   |     
 
+Consider disabling the shortcut for exit compositor to avoid accidental killing of the session.
 
 #### Screenlockers
 
@@ -86,8 +87,9 @@ gesture: swipe right 3 wtype  -M ctrl -M alt -P left
 
 ```
 
+##### Screenshot shortcuts examples with grim/slurp
 
-##### Example screenshot shortcuts with grim/slurp
+Save to executable files `screenshot_full` and `screenshot_area and set shortcuts like Alt+Print/Ctrl+Print.
 ```
 grim /tmp/screen_full_$(date +'%a_%T_.png') &&
  notify-send -a grim -i screengrab -t 2000 "Full screenshot saved"
@@ -97,7 +99,14 @@ lximage-qt /tmp/screen_full_$(date +'%a_%T_.png')
 grim -g "$(slurp -d)" - | wl-copy -t image/png && notify-send -a grim -i screengrab -t 2000 "Screenshot saved to clipboard"
 ```
 
-##### Custom command plugin on the panel can trigger actions for which shortcuts are configured, using `wtype`. Example: Go to workspace right|left, 
+##### Custom command plugin on the panel can trigger actions for which shortcuts are configured, using `wtype`. Example: Go to workspace right|left.
+
+##### Display keyboard layout in panel (2 layouts only)
+
+Add to XKB_DEFAULT_OPTIONS: `grp_led:scroll`, example labwc:
+`XKB_DEFAULT_OPTIONS=grp:caps_toggle,grp_led:scroll`
+
+Add `if [ "$(cat /sys/class/leds/input3\:\:scrolllock/brightness)" == "1" ]; then echo "US";else echo "DE"; fi` as command. Repeat every second. `/sys/class/leds/input3` can be different on different OS.
 
 #### Running SDDM under Wayland
 
