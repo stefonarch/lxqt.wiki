@@ -19,21 +19,22 @@ Note that also ScreenGrab is actually not supporting Wayland.
 The compositor can be chosen in the settings. Actually supported are Labwc, Wayfire, kwin_wayland (stacking) and Hyprland,river and Sway (tiling). Other compositors based on wlroots can be used; to use an LXQt session the command `lxqt-session && <logout_command>` has to be added in the autostart setting of the compositor.
 
 For the supported compositors a minimal default setting based on the default setting is shipped and will be installed in `~/.config/lxqt/wayland/` folder at first start, except for `kwin_wayland` and Labwc where the default configuration is used. A GUI configuration tool is available for Labwc (labwc-tweaks) and Wayfire (wcm).
-| Features        | Hyprland | Labwc    | Kwin_wayland | River  | Sway   | Wayfire  |
+
+
+| Features          | Hyprland | Labwc    | Kwin_wayland | River  | Sway   | Wayfire  |
 |-------------------|:--------:|:--------:|:------------:|:------:|:------:|:--------:|
 | Type              | Tiling   | Stacking | Stacking     | Tiling | Tiling | Stacking |
 | Gui Configuration |       -  | partial  | yes          |     -  |    -   | yes      |
-| Animations/Effects| yes      | Shadows only  | yes          |     -  |    -   | yes |
+| Animations/Effects| yes      | Shadows only | yes      |     -  |    -   | yes      |
 | Titlebar Menu     | -        | Custom   |  Fixed       | -      | -      | -        |
-| Config File Format| custom   | xml      | ini          | script | custom | ini      |
-|                   |          |          |              |        |        |          |
-|                     |          |          |              |        |        |          |
-|                           |          |          |              |        |        |          |
-|                           |          |          |              |        |        |          |
+| Config File Format| custom   | xml      | ini          | script | custom | ini      |   
+| Window shading    |    -     | yes      | no           |     -  |  -     |  -       |      
+| Notes             |          |          | Kwin has its own lock settings consider disabling it|Taskbar cannot activate windows on other tags.|        |     |   |     
+
 
 #### Screenlockers
 
-Supported screenlockers are `swaylock`, `waylock` and `hyprlock`.
+Supported/tested screenlockers are `swaylock`, `waylock` and `hyprlock`. On kwin_wayland `loginctl lock-session` has to be set in the mask. Other Wayland screenlockers may work as well.
 
 #### Global Shortcuts
 
@@ -42,6 +43,8 @@ To avoid lost of settings, list of recent opened files and similar the applicati
 
 Instead of `exec = featherpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'`.
 The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window popping up.
+
+
 
 
 #### Third party tools (mostly for wlroots aka NOT kwin_wayland)
@@ -60,29 +63,41 @@ The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/a
 * `grim` and `slurp` Screenshot 
 * `wshot` GUI for screenshots
 
-#### Notes for compositors
 
-##### Kwin_wayland
-
-* screenblanking (todo)
-* Double screenlocking todo
-
-##### Labwc
-
-##### Wayfire
-
-##### Hyprland
-
-##### Sway
-
-##### River
-* Taskbar cannot handle window switching when tags are used.
 * Custom command plugin can activate tags using wtype
 
 #### Tips and Tricks
 
-* 3fingerswipe to switch WSpace also in other comps not only kwin and hyprland
-* Screenshot shortcuts with grim/slurp
+###### 3-finger-swipe to switch workspace also in other compositors as kwin and Hyprland.
+
+`~/.config/libinput-gestures.conf :
+
+```
+#$ Add this to autostart in compositor: libinput-gestures-setup start
+# https://github.com/bulletmark/libinput-gestures
+
+# sway
+gesture: swipe left 3   swaymsg -t command workspace next_on_output
+gesture: swipe right 3  swaymsg -t command workspace prev_on_output
+
+# labwc (with C-A-right configured in rc.xml)
+gesture: swipe left 3   wtype  -M ctrl -M alt -P right
+gesture: swipe right 3 wtype  -M ctrl -M alt -P left
+
+```
+
+
+##### Example screenshot shortcuts with grim/slurp
+```
+grim /tmp/screen_full_$(date +'%a_%T_.png') &&
+ notify-send -a grim -i screengrab -t 2000 "Full screenshot saved"
+lximage-qt /tmp/screen_full_$(date +'%a_%T_.png')
+```
+```
+grim -g "$(slurp -d)" - | wl-copy -t image/png && notify-send -a grim -i screengrab -t 2000 "Screenshot saved to clipboard"
+```
+
+##### Custom command plugin on the panel can trigger actions for which shortcuts are configured, using `wtype`. Example: Go to workspace right|left, 
 
 #### Running SDDM under Wayland
 
