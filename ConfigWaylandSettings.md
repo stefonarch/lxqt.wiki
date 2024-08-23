@@ -67,7 +67,11 @@ The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/a
 
 * Custom command plugin can activate tags using wtype
 
-#### Tips and Tricks
+#### Issues, Tips and Tricks
+
+##### Generic Icons in Taskbar
+
+Check "Use icons by window class" in taskbar settings
 
 ##### 3-finger-swipe to switch workspace also in other compositors as kwin and Hyprland.
 
