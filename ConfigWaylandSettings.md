@@ -8,9 +8,7 @@ For overall Wayland support LXQt 2.1.x or -git is mandatory while most component
 
 #### Disabled Components
 
-Some components can not be used under Wayland and an information dialog is shown instead. This includes "Keyboard and Mouse", "Shortcut Keys", power key settings in "Power Management" and "Monitor Settings" which will work under kwin_wayland only. Those settings are handled now directly by the compositor and can be configured in its settings. Some panel widgets are not supported at all (Keyboard State) or not on every compositor (Desktop Switcher, Show Desktop), depending if there is an dedicated backend available or not. Some right click menu items in taskbar plugin are greyed out if unavailable.
-
-
+Some components can not be used under Wayland and an information dialog is shown instead. This includes "Keyboard and Mouse", "Shortcut Keys", power key settings in "Power Management" and "Monitor Settings" which will work under kwin_wayland only. Those settings are handled now directly by the compositor and can be configured in its settings. Some panel widgets are not supported at all (Keyboard State) or not on every compositor (Desktop Switcher, Show Desktop), depending if there is an dedicated backend available or not. Some right click menu items in taskbar window buttons are greyed out if unavailable.
 
 Note that also ScreenGrab is actually not supporting Wayland.
 
@@ -26,12 +24,12 @@ For the supported compositors a minimal default setting based on the default set
 | Type              | Tiling   | Stacking | Stacking     | Tiling | Tiling | Stacking |
 | Gui Configuration |       -  | partial  | yes          |     -  |    -   | yes      |
 | Animations/Effects| yes      | Shadows only | yes      |     -  |    -   | yes      |
-| Titlebar Menu     | -        | Custom   |  Fixed       | -      | -      | -        |
+| Titlebar Menu     | -        | Custom   |  Default     | -      | -      | -        |
 | Config File Format| custom   | xml      | ini          | script | custom | ini      |   
-| Window shading    |    -     | yes      | no           |     -  |  -     |  -       |      
+| Screen Magnifier  | yes      | yes      | yes          |     -  |  -     | yes      |       
 | Notes             |          |          |Kwin has its own lock settings consider disabling it.|Taskbar cannot activate windows on other tags.|        |     |   |     
 
-Consider disabling the shortcut for exit compositor to avoid accidental killing of the session.
+Consider disabling the shortcut for exiting compositor to avoid accidental killing of the session.
 
 #### Screenlockers
 
@@ -45,10 +43,7 @@ To avoid lost of settings, list of recent opened files and similar the applicati
 Instead of `exec = featherpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'`.
 The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window popping up.
 
-
-
-
-#### Third party tools (mostly for wlroots aka NOT kwin_wayland)
+#### Third party tools (mostly for wlroots aka NOT usable under kwin_wayland)
 
 * `swayidle` Screen blanking/monitor off in combination with `wlopm`
 * `swaybg` Background below desktop (splash)
@@ -62,6 +57,7 @@ The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/a
 * `wvkbd` Virtual keyboard
 * `wev` List keypress and mouse events
 * `grim` and `slurp` Screenshot 
+* `wf-recorder ` Screencast
 * `wshot` GUI for screenshots
 
 
@@ -78,7 +74,7 @@ Check "Use icons by window class" in taskbar settings
 `~/.config/libinput-gestures.conf :
 
 ```
-#$ Add this to autostart in compositor: libinput-gestures-setup start
+#$ Add this to auto-start in compositor: libinput-gestures-setup start
 # https://github.com/bulletmark/libinput-gestures
 
 # sway
