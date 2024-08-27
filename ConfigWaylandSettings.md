@@ -43,6 +43,10 @@ To avoid lost of settings, list of recent opened files and similar the applicati
 Instead of `exec = featherpad` use `exec = pcmanfm-qt '/usr/share/applications/featherpad.desktop'`.
 The corresponding `.desktop` file has to be marked as "Trusted" in `/usr/share/applications` to avoid the dialog window popping up.
 
+#####  Brightness, Volume, Multimedia Keys
+
+Please check your compositor configuration if some of them aren't working. Sway for example uses `pactl` (part of libpulse) for volume, while labwc uses `pamixer which may not be present in your installation.
+
 #### Third party tools (mostly for wlroots aka NOT usable under kwin_wayland)
 
 * `swayidle` Screen blanking/monitor off in combination with `wlopm`
